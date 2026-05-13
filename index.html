@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 14th Monthiversary 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#020b1f,#061c3b,#0c3d73);
+    overflow-x:hidden;
+    color:white;
+    min-height:100vh;
+}
+
+/* LOCK SCREEN */
+
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to bottom,#020b1f,#061c3b,#0c3d73);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.lock-box{
+    width:320px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,170,255,0.3);
+}
+
+.lock-box h1{
+    color:#8fdcff;
+    margin-bottom:10px;
+}
+
+.lock-box p{
+    color:#cdefff;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:#ffffff10;
+    color:white;
+    outline:none;
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    border:none;
+    padding:13px 28px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.unlock-btn{
+    background:#00aaff;
+    color:white;
+    margin-top:15px;
+}
+
+.unlock-btn:hover{
+    transform:scale(1.05);
+    background:#2bc3ff;
+}
+
+#error{
+    margin-top:10px;
+    color:#ff9191;
+}
+
+/* MAIN CONTENT */
+
+#mainContent{
+    display:none;
+    position:relative;
+    padding:40px 20px 80px;
+}
+
+/* STARS */
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* SPIDERMAN WEBS */
+
+.web{
+    position:absolute;
+    width:300px;
+    opacity:0.12;
+}
+
+.web1{
+    top:0;
+    left:0;
+}
+
+.web2{
+    right:0;
+    bottom:0;
+    transform:rotate(180deg);
+}
+
+/* CONTAINER */
+
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.title{
+    font-size:58px;
+    color:#8ee7ff;
+    text-shadow:0 0 20px #00aaff;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#d5f4ff;
+    font-size:20px;
+}
+
+.card{
+    max-width:950px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 0 35px rgba(0,150,255,0.25);
+}
+
+.card h2{
+    color:#8bdcff;
+    margin-bottom:20px;
+    font-size:38px;
+}
+
+.card p{
+    line-height:1.9;
+    margin-bottom:18px;
+    color:#eef9ff;
+    font-size:18px;
+}
+
+/* NOTES */
+
+.notes{
+    margin-top:30px;
+}
+
+.note{
+    max-width:700px;
+    margin:15px auto;
+    background:#ffffff10;
+    border-left:5px solid #78dfff;
+    padding:18px;
+    border-radius:15px;
+    text-align:left;
+}
+
+/* HANGOUT */
+
+.hangout{
+    margin-top:50px;
+}
+
+.hangout h2{
+    color:#93e4ff;
+    margin-bottom:20px;
+}
+
+.choice-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.yes-btn{
+    background:#00c46a;
+    color:white;
+    font-size:18px;
+}
+
+.no-btn{
+    background:#ff5f7e;
+    color:white;
+    font-size:18px;
+}
+
+.promise-box{
+    display:none;
+    margin-top:30px;
+}
+
+.promise-btn{
+    background:#009dff;
+    color:white;
+}
+
+.final-message{
+    display:none;
+    margin-top:25px;
+    font-size:24px;
+    color:#ffffff;
+    animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+
+/* HEART */
+
+.big-heart{
+    font-size:80px;
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-20px;
+    animation:fall linear forwards;
+    z-index:9999;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.float-heart{
+    position:fixed;
+    bottom:-20px;
+    animation:floatUp 5s linear infinite;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+footer{
+    margin-top:50px;
+    color:#d8f2ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lockScreen">
+
+    <div class="lock-box">
+
+        <h1>🔒 Love Lock</h1>
+
+        <p>
+            Only Jawad & Bluie can enter 💙
+        </p>
+
+        <input type="password" id="password" placeholder="Enter Love Password">
+
+        <button class="unlock-btn" onclick="unlockSite()">
+            Unlock ❤️
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="mainContent">
+
+<!-- WEBS -->
+
+<svg class="web web1" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="80" stroke="white" fill="none"/>
+<circle cx="100" cy="100" r="60" stroke="white" fill="none"/>
+<circle cx="100" cy="100" r="40" stroke="white" fill="none"/>
+<line x1="100" y1="20" x2="100" y2="180" stroke="white"/>
+<line x1="20" y1="100" x2="180" y2="100" stroke="white"/>
+<line x1="40" y1="40" x2="160" y2="160" stroke="white"/>
+<line x1="160" y1="40" x2="40" y2="160" stroke="white"/>
+</svg>
+
+<svg class="web web2" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="80" stroke="white" fill="none"/>
+<circle cx="100" cy="100" r="60" stroke="white" fill="none"/>
+<circle cx="100" cy="100" r="40" stroke="white" fill="none"/>
+<line x1="100" y1="20" x2="100" y2="180" stroke="white"/>
+<line x1="20" y1="100" x2="180" y2="100" stroke="white"/>
+<line x1="40" y1="40" x2="160" y2="160" stroke="white"/>
+<line x1="160" y1="40" x2="40" y2="160" stroke="white"/>
+</svg>
+
+<div class="container">
+
+    <div class="title">
+        Happy 14th Of The Month My Bluie 💙
+    </div>
+
+    <div class="subtitle">
+        Since 14 September 2025 → Forever With You ❤️
+    </div>
+
+    <div class="card">
+
+        <h2>FOR YAAAA MY GIRLLLL 🐱</h2>
+
+        <p>
+            Dear Izza,
+        </p>
+
+        <p>
+            From the day you confessed to me,
+            life started feeling softer,
+            brighter,
+            and warmer.
+            You became my favorite feeling.
+        </p>
+
+        <p>
+            Bluie...
+            you are genuinely the only girl who can make me blush this much.
+            One text from you changes my whole mood.
+            One compliment from you stays in my head all day.
+        </p>
+
+        <p>
+            I don't just love you,
+            I adore every tiny detail about you from every dimension of my heart.
+            Your smile,
+            your eyes,
+            your voice,
+            your cat behavior 🐱,
+            your cute anger,
+            your sleepy texts,
+            your clinginess,
+            your softness 
+            everything about you feels unreal in the prettiest way possible.
+        </p>
+
+        <p>
+            Sometimes I reread our chats smiling like an idiot because I still cannot believe someone as beautiful as you is mine.
+            You make my heartbeat act stupid.
+            You make my cheeks warm.
+            You make me feel loved in ways I never thought possible.
+        </p>
+
+        <p>
+            I yearn for you even while talking to you.
+            I miss you while you're still here.
+            I crave your presence,
+            your attention,
+            your voice,
+            your existence.
+        </p>
+
+        <p>
+            You are my favorite notification,
+            my comfort person,
+            my safe place,
+            my little star in this giant universe 🌌
+        </p>
+
+        <p>
+            I don't just love you...
+            I wolf you 🐺❤️ <br>
+            I meow you 🐱💙
+        </p>
+
+        <p>
+            Forever yours, <br>
+            <strong>Jawad ❤️</strong>
+        </p>
+
+    </div>
+
+    <!-- NOTES -->
+
+    <div class="notes">
+
+        <div class="note">
+            ⭐ You are the prettiest part of my life.
+        </div>
+
+        <div class="note">
+            🕷️ Like Spider-Man protects his city,
+            I’ll always protect your heart.
+        </div>
+
+        <div class="note">
+            🐱 Your cat energy is the cutest thing ever.
+        </div>
+
+        <div class="note">
+            💙 Every day with you feels magical.
+        </div>
+
+        <div class="note">
+            🌌 Even stars look jealous of your beauty.
+        </div>
+
+    </div>
+
+    <!-- HANGOUT SECTION -->
+
+    <div class="hangout">
+
+        <h2>
+            Soooo... should we go for a hangout? 👀💙
+        </h2>
+
+        <div class="choice-buttons">
+
+            <button class="yes-btn" id="yesBtn" onclick="yesClicked()">
+                YES 💙
+            </button>
+
+            <button class="no-btn" id="noBtn" onclick="noClicked()">
+                NO 😭
+            </button>
+
+        </div>
+
+        <div class="promise-box" id="promiseBox">
+
+            <h2 style="margin-top:25px;">
+                Promise? 🥺
+            </h2>
+
+            <button class="promise-btn" onclick="promiseClicked()">
+                Promise ❤️
+            </button>
+
+        </div>
+
+        <div class="final-message" id="finalMessage">
+
+            <div class="big-heart">❤️</div>
+
+            <div>
+                YAYAYAY AM HAPPYYY 💙 <br>
+                Text me what time 👀🐱
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Made with endless love by Jawad for Izza (Bluie) 💙
+    </footer>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function unlockSite(){
+
+    let pass=document.getElementById("password").value;
+
+    if(pass==="281225"){
+
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+
+        startConfetti();
+
+    }else{
+        document.getElementById("error").innerHTML="Wrong password 💔";
+    }
+}
+
+/* STARS */
+
+for(let i=0;i<160;i++){
+
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+
+    document.body.appendChild(star);
+}
+
+/* FLOATING HEARTS */
+
+setInterval(()=>{
+
+    let heart=document.createElement("div");
+
+    heart.className="float-heart";
+    heart.innerHTML="💙";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+
+},500);
+
+/* CONFETTI */
+
+function startConfetti(){
+
+    for(let i=0;i<250;i++){
+
+        let conf=document.createElement("div");
+
+        conf.className="confetti";
+
+        conf.style.left=Math.random()*100+"vw";
+
+        conf.style.background=
+        ["#00aaff","#ffffff","#ff4d88","#8cecff","#7b61ff"]
+        [Math.floor(Math.random()*5)];
+
+        conf.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{
+            conf.remove();
+        },5000);
+    }
+}
+
+/* YES BUTTON */
+
+function yesClicked(){
+
+    document.getElementById("promiseBox").style.display="block";
+
+    startConfetti();
+}
+
+/* PROMISE */
+
+function promiseClicked(){
+
+    document.getElementById("finalMessage").style.display="block";
+
+    startConfetti();
+}
+
+/* NO BUTTON */
+
+let noSize=18;
+let yesSize=18;
+
+function noClicked(){
+
+    noSize-=2;
+    yesSize+=6;
+
+    document.getElementById("noBtn").style.fontSize=noSize+"px";
+    document.getElementById("yesBtn").style.fontSize=yesSize+"px";
+
+    document.getElementById("yesBtn").style.padding="18px 40px";
+
+    if(noSize<=8){
+
+        document.getElementById("noBtn").innerHTML="tiny no 😭";
+    }
+}
+
+</script>
+
+</body>
+</html>
